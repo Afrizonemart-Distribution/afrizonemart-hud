@@ -29,3 +29,6 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Local Cloudflare state (wrangler dev)
+.wrangler/
