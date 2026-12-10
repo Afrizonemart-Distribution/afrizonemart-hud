@@ -1,0 +1,17 @@
+// HUD on Cloudflare Workers — static assets only (no server code).
+// Build: `npm run build` (Next static export → out/). Deploy: `npx wrangler deploy`.
+// Workers Builds runs both on every merge to main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afrizonemart-hud",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /login serves out/login.html; unknown paths get out/404.html.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "hud.afrizonemart.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
